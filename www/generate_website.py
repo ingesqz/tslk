@@ -21,7 +21,7 @@ def load_all_results():
     
     excel_files = glob.glob(os.path.join(endresult_folder, "*.xlsx"))
     
-    for file_path in excel_files:
+    for file_path in sorted(excel_files):
         try:
             # Get event name from filename
             event_name = os.path.splitext(os.path.basename(file_path))[0]
@@ -36,7 +36,7 @@ def load_all_results():
                 
                 # Convert DataFrame to list of dictionaries for JSON serialization
                 if not df.empty:
-                    data_list = df.to_dict('records')
+                    data_list = df.fillna('').to_dict('records')
                     event_data[sheet_name] = data_list
                     
                     # Print summary for debugging
@@ -48,8 +48,7 @@ def load_all_results():
             all_data[event_name] = event_data
             
         except Exception as e:
-            print(f"Error loading {file_path}: {e}")
-            continue
+            raise ValueError(f"Error loading {file_path}") from e
     
     return all_data
 
@@ -65,7 +64,7 @@ def load_statistics_data():
     
     excel_files = glob.glob(os.path.join(statistics_folder, "*_statistics.xlsx"))
     
-    for file_path in excel_files:
+    for file_path in sorted(excel_files):
         try:
             # Get event name from filename (remove _statistics suffix)
             event_name = os.path.splitext(os.path.basename(file_path))[0].replace("_statistics", "")
@@ -80,7 +79,7 @@ def load_statistics_data():
                 
                 # Convert DataFrame to list of dictionaries for JSON serialization
                 if not df.empty:
-                    data_list = df.to_dict('records')
+                    data_list = df.fillna('').to_dict('records')
                     event_data[sheet_name] = data_list
                 else:
                     event_data[sheet_name] = []
@@ -94,22 +93,10 @@ def load_statistics_data():
     return all_data
 
 def get_latest_file_date():
-    """Get the latest modification date from grdRanking files."""
-    rawdata_folder = "../Rawdata"
-    grd_files = glob.glob(os.path.join(rawdata_folder, "grdRanking*.xlsx"))
-    
-    if not grd_files:
-        return datetime.now().strftime('%d.%m.%Y')
-    
-    # Filter out temporary files (starting with ~$) to ensure correct date
-    grd_files = [f for f in grd_files if not os.path.basename(f).startswith('~$')]
-    
-    if not grd_files:
-        return datetime.now().strftime('%d.%m.%Y')
-    
-    # Get the latest modification time (more reliable than creation time)
-    latest_time = max(os.path.getmtime(f) for f in grd_files)
-    return datetime.fromtimestamp(latest_time).strftime('%d.%m.%Y')
+    """Use the release date, independent of GitHub runner checkout time."""
+    with open("../results_date.txt", encoding="utf8") as source:
+        return datetime.strptime(source.read().strip(), "%d.%m.%Y").strftime("%d.%m.%Y")
+
 
 def generate_statistics_page(statistics_data, latest_date):
     """Generate a statistics page with comprehensive data overview."""
@@ -691,8 +678,6 @@ def generate_html():
     # Load data for website display (top 10)
     all_data = load_all_results()
     
-    # Load data for statistics (all data)
-    statistics_data = load_statistics_data()
     
     latest_date = get_latest_file_date()
     
