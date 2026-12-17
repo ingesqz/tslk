@@ -863,8 +863,7 @@ def generate_html():
         .filters {{
             background: #f8f9fa;
             padding: 15px;
-            margin: 0 auto 20px;
-            max-width: 1200px;
+            margin-bottom: 20px;
             border-radius: 0 0 8px 8px;
             border: 1px solid #e9ecef;
             border-top: none;
@@ -994,6 +993,9 @@ def generate_html():
         }}
         
         .view-tab {{
+            appearance: none;
+            min-width: 0;
+            overflow-wrap: anywhere;
             flex: 1;
             padding: 12px 16px;
             border: none;
@@ -1005,6 +1007,15 @@ def generate_html():
             transition: background-color 0.2s, color 0.2s;
         }}
         
+        .view-tab:focus:not(:focus-visible) {{
+            outline: none;
+        }}
+
+        .view-tab:focus-visible {{
+            outline: 2px solid #0056b3;
+            outline-offset: -5px;
+        }}
+
         .view-tab:hover {{
             background: #e9ecef;
         }}
@@ -1280,7 +1291,7 @@ def generate_html():
                 align-items: stretch;
                 gap: 15px;
                 padding: 15px 10px;
-                margin: 15px auto;
+                margin-bottom: 15px;
             }}
             
             .filter-group {{
@@ -1386,7 +1397,7 @@ def generate_html():
             
             .filters {{
                 padding: 10px;
-                margin: 10px auto;
+                margin-bottom: 10px;
             }}
             
             .filter-group select {{
@@ -1448,59 +1459,60 @@ def generate_html():
             <button type="button" class="view-tab active" id="tabRecords">Klubbrekorder</button>
             <button type="button" class="view-tab" id="tabLatest">Nyeste registreringer</button>
         </div>
-    </div>
-    
-    <div class="filters" id="recordsFilters">
-        <div class="filter-group">
-            <select id="eventSelect">
-                <option value="" id="allEvents">Velg øvelse</option>
-                {''.join(f'<option value="{event}">{event}</option>' for event in events)}
-            </select>
-        </div>
-        
-        <div class="filter-group">
-            <div class="radio-group">
-                <label class="radio-label">
-                    <input type="radio" name="gender" value="Male" id="maleOption" checked>
-                    <span class="radio-text">Menn</span>
-                </label>
-                <label class="radio-label">
-                    <input type="radio" name="gender" value="Female" id="femaleOption">
-                    <span class="radio-text">Kvinner</span>
-                </label>
+
+        <div class="filters" id="recordsFilters">
+            <div class="filter-group">
+                <select id="eventSelect">
+                    <option value="" id="allEvents">Velg øvelse</option>
+                    {''.join(f'<option value="{event}">{event}</option>' for event in events)}
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <div class="radio-group">
+                    <label class="radio-label">
+                        <input type="radio" name="gender" value="Male" id="maleOption" checked>
+                        <span class="radio-text">Menn</span>
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="gender" value="Female" id="femaleOption">
+                        <span class="radio-text">Kvinner</span>
+                    </label>
+                </div>
             </div>
         </div>
-    </div>
-    
-    <div class="filters" id="latestFilters" style="display: none;">
-        <span class="filter-show-label" id="latestShowLabel">Vis</span>
-        <div class="filter-group">
-            <div class="checkbox-group">
-                <label class="checkbox-label">
-                    <input type="checkbox" id="latestMale" checked>
-                    <span class="checkbox-text" id="latestMaleLabel">Menn</span>
-                </label>
-                <label class="checkbox-label">
-                    <input type="checkbox" id="latestFemale" checked>
-                    <span class="checkbox-text" id="latestFemaleLabel">Kvinner</span>
-                </label>
+
+        <div class="filters" id="latestFilters" style="display: none;">
+            <span class="filter-show-label" id="latestShowLabel">Vis</span>
+            <div class="filter-group">
+                <div class="checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="latestMale" checked>
+                        <span class="checkbox-text" id="latestMaleLabel">Menn</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="latestFemale" checked>
+                        <span class="checkbox-text" id="latestFemaleLabel">Kvinner</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <div class="checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="latestPool25" checked>
+                        <span class="checkbox-text">25m</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="latestPool50" checked>
+                        <span class="checkbox-text">50m</span>
+                    </label>
+                </div>
             </div>
         </div>
-        
-        <div class="filter-group">
-            <div class="checkbox-group">
-                <label class="checkbox-label">
-                    <input type="checkbox" id="latestPool25" checked>
-                    <span class="checkbox-text">25m</span>
-                </label>
-                <label class="checkbox-label">
-                    <input type="checkbox" id="latestPool50" checked>
-                    <span class="checkbox-text">50m</span>
-                </label>
-            </div>
-        </div>
+
     </div>
-    
+
     <div class="results-container" id="resultsContainer">
         <!-- Results will be populated by JavaScript -->
     </div>

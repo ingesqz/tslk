@@ -143,8 +143,7 @@
         .filters {
             background: #f8f9fa;
             padding: 15px;
-            margin: 0 auto 20px;
-            max-width: 1200px;
+            margin-bottom: 20px;
             border-radius: 0 0 8px 8px;
             border: 1px solid #e9ecef;
             border-top: none;
@@ -274,6 +273,9 @@
         }
         
         .view-tab {
+            appearance: none;
+            min-width: 0;
+            overflow-wrap: anywhere;
             flex: 1;
             padding: 12px 16px;
             border: none;
@@ -285,6 +287,15 @@
             transition: background-color 0.2s, color 0.2s;
         }
         
+        .view-tab:focus:not(:focus-visible) {
+            outline: none;
+        }
+
+        .view-tab:focus-visible {
+            outline: 2px solid #0056b3;
+            outline-offset: -5px;
+        }
+
         .view-tab:hover {
             background: #e9ecef;
         }
@@ -560,7 +571,7 @@
                 align-items: stretch;
                 gap: 15px;
                 padding: 15px 10px;
-                margin: 15px auto;
+                margin-bottom: 15px;
             }
             
             .filter-group {
@@ -666,7 +677,7 @@
             
             .filters {
                 padding: 10px;
-                margin: 10px auto;
+                margin-bottom: 10px;
             }
             
             .filter-group select {
@@ -728,59 +739,60 @@
             <button type="button" class="view-tab active" id="tabRecords">Klubbrekorder</button>
             <button type="button" class="view-tab" id="tabLatest">Nyeste registreringer</button>
         </div>
-    </div>
-    
-    <div class="filters" id="recordsFilters">
-        <div class="filter-group">
-            <select id="eventSelect">
-                <option value="" id="allEvents">Velg øvelse</option>
-                <option value="50m Butterfly">50m Butterfly</option><option value="50m Rygg">50m Rygg</option><option value="50m Bryst">50m Bryst</option><option value="50m Fri">50m Fri</option><option value="100m Butterfly">100m Butterfly</option><option value="100m Rygg">100m Rygg</option><option value="100m Bryst">100m Bryst</option><option value="100m Fri">100m Fri</option><option value="100m Medley">100m Medley</option><option value="200m Butterfly">200m Butterfly</option><option value="200m Rygg">200m Rygg</option><option value="200m Bryst">200m Bryst</option><option value="200m Fri">200m Fri</option><option value="200m Medley">200m Medley</option><option value="400m Fri">400m Fri</option><option value="400m Medley">400m Medley</option><option value="800m Fri">800m Fri</option><option value="1500m Fri">1500m Fri</option>
-            </select>
-        </div>
-        
-        <div class="filter-group">
-            <div class="radio-group">
-                <label class="radio-label">
-                    <input type="radio" name="gender" value="Male" id="maleOption" checked>
-                    <span class="radio-text">Menn</span>
-                </label>
-                <label class="radio-label">
-                    <input type="radio" name="gender" value="Female" id="femaleOption">
-                    <span class="radio-text">Kvinner</span>
-                </label>
+
+        <div class="filters" id="recordsFilters">
+            <div class="filter-group">
+                <select id="eventSelect">
+                    <option value="" id="allEvents">Velg øvelse</option>
+                    <option value="50m Butterfly">50m Butterfly</option><option value="50m Rygg">50m Rygg</option><option value="50m Bryst">50m Bryst</option><option value="50m Fri">50m Fri</option><option value="100m Butterfly">100m Butterfly</option><option value="100m Rygg">100m Rygg</option><option value="100m Bryst">100m Bryst</option><option value="100m Fri">100m Fri</option><option value="100m Medley">100m Medley</option><option value="200m Butterfly">200m Butterfly</option><option value="200m Rygg">200m Rygg</option><option value="200m Bryst">200m Bryst</option><option value="200m Fri">200m Fri</option><option value="200m Medley">200m Medley</option><option value="400m Fri">400m Fri</option><option value="400m Medley">400m Medley</option><option value="800m Fri">800m Fri</option><option value="1500m Fri">1500m Fri</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <div class="radio-group">
+                    <label class="radio-label">
+                        <input type="radio" name="gender" value="Male" id="maleOption" checked>
+                        <span class="radio-text">Menn</span>
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="gender" value="Female" id="femaleOption">
+                        <span class="radio-text">Kvinner</span>
+                    </label>
+                </div>
             </div>
         </div>
-    </div>
-    
-    <div class="filters" id="latestFilters" style="display: none;">
-        <span class="filter-show-label" id="latestShowLabel">Vis</span>
-        <div class="filter-group">
-            <div class="checkbox-group">
-                <label class="checkbox-label">
-                    <input type="checkbox" id="latestMale" checked>
-                    <span class="checkbox-text" id="latestMaleLabel">Menn</span>
-                </label>
-                <label class="checkbox-label">
-                    <input type="checkbox" id="latestFemale" checked>
-                    <span class="checkbox-text" id="latestFemaleLabel">Kvinner</span>
-                </label>
+
+        <div class="filters" id="latestFilters" style="display: none;">
+            <span class="filter-show-label" id="latestShowLabel">Vis</span>
+            <div class="filter-group">
+                <div class="checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="latestMale" checked>
+                        <span class="checkbox-text" id="latestMaleLabel">Menn</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="latestFemale" checked>
+                        <span class="checkbox-text" id="latestFemaleLabel">Kvinner</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <div class="checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="latestPool25" checked>
+                        <span class="checkbox-text">25m</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="latestPool50" checked>
+                        <span class="checkbox-text">50m</span>
+                    </label>
+                </div>
             </div>
         </div>
-        
-        <div class="filter-group">
-            <div class="checkbox-group">
-                <label class="checkbox-label">
-                    <input type="checkbox" id="latestPool25" checked>
-                    <span class="checkbox-text">25m</span>
-                </label>
-                <label class="checkbox-label">
-                    <input type="checkbox" id="latestPool50" checked>
-                    <span class="checkbox-text">50m</span>
-                </label>
-            </div>
-        </div>
+
     </div>
-    
+
     <div class="results-container" id="resultsContainer">
         <!-- Results will be populated by JavaScript -->
     </div>
